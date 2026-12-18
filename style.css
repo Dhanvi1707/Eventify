@@ -1,0 +1,644 @@
+/* ==========================================================================
+   Eventify - Custom Stylesheet (Bootstrap 5.3 Override + Custom UI)
+   ========================================================================== */
+
+:root {
+  --bs-primary: #6546D7;          /* Electric Purple */
+  --bs-primary-rgb: 101, 70, 215;
+  --bs-secondary: #FF8A45;        /* Vibrant Orange */
+  --bs-secondary-rgb: 255, 138, 69;
+  --bs-light: #F6F4FC;            /* Light Lavender-Gray */
+  --bs-light-rgb: 246, 244, 252;
+  --bs-dark: #211D35;             /* Dark Navy */
+  --bs-dark-rgb: 33, 29, 53;
+  --bs-body-color: #211D35;
+
+  --brand-purple: #6546D7;
+  --brand-purple-dark: #4f32b8;
+  --brand-purple-soft: #ede9fe;
+  --brand-orange: #FF8A45;
+  --brand-orange-dark: #e66e27;
+  --brand-light: #F6F4FC;
+  --brand-dark: #211D35;
+}
+
+/* Base Typography & Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--brand-dark);
+  background-color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.event-date-box .day,
+.event-price {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+section {
+  scroll-margin-top: 76px;
+}
+
+/* Utility Brand Classes */
+.bg-brand-light {
+  background-color: var(--brand-light) !important;
+}
+
+.bg-primary {
+  background-color: var(--brand-purple) !important;
+}
+
+.bg-secondary {
+  background-color: var(--brand-orange) !important;
+}
+
+.bg-dark {
+  background-color: var(--brand-dark) !important;
+}
+
+.text-brand-purple {
+  color: var(--brand-purple) !important;
+}
+
+.text-brand-orange {
+  color: var(--brand-orange) !important;
+}
+
+/* Custom Bootstrap Button Overrides & Hover Effects */
+.btn {
+  border-radius: 50rem;
+  font-weight: 600;
+  padding: 0.62rem 1.45rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-lg {
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+}
+
+.btn-sm {
+  padding: 0.45rem 1.15rem;
+  font-size: 0.88rem;
+}
+
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--brand-purple);
+  --bs-btn-border-color: var(--brand-purple);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--brand-purple-dark);
+  --bs-btn-hover-border-color: var(--brand-purple-dark);
+  --bs-btn-active-bg: var(--brand-purple-dark);
+  --bs-btn-active-border-color: var(--brand-purple-dark);
+  background-color: var(--brand-purple);
+  border-color: var(--brand-purple);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--brand-purple-dark);
+  border-color: var(--brand-purple-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(101, 70, 215, 0.34);
+}
+
+.btn-secondary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--brand-orange);
+  --bs-btn-border-color: var(--brand-orange);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--brand-orange-dark);
+  --bs-btn-hover-border-color: var(--brand-orange-dark);
+  --bs-btn-active-bg: var(--brand-orange-dark);
+  --bs-btn-active-border-color: var(--brand-orange-dark);
+  background-color: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: #ffffff;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--brand-orange-dark);
+  border-color: var(--brand-orange-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255, 138, 69, 0.36);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-purple);
+  --bs-btn-border-color: var(--brand-purple);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--brand-purple);
+  --bs-btn-hover-border-color: var(--brand-purple);
+  --bs-btn-active-bg: var(--brand-purple);
+  --bs-btn-active-border-color: var(--brand-purple);
+  color: var(--brand-purple);
+  border-color: var(--brand-purple);
+  border-width: 1.5px;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible {
+  background-color: var(--brand-purple);
+  border-color: var(--brand-purple);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(101, 70, 215, 0.25);
+}
+
+.btn-outline-light {
+  border-width: 1.5px;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255, 255, 255, 0.16);
+}
+
+/* Section Headings */
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-purple);
+  background-color: var(--brand-purple-soft);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50rem;
+  margin-bottom: 0.85rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  color: var(--brand-dark);
+}
+
+/* ==========================================================================
+   Section 1: Navigation Bar
+   ========================================================================== */
+.navbar-eventify {
+  background: rgba(33, 29, 53, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--brand-purple), var(--brand-orange));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 16px rgba(101, 70, 215, 0.4);
+}
+
+.navbar-eventify .navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.navbar-eventify .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 50rem;
+  position: relative;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar-eventify .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--brand-orange);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+
+.navbar-eventify .nav-link:hover,
+.navbar-eventify .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(101, 70, 215, 0.25);
+}
+
+.navbar-eventify .nav-link:hover::after,
+.navbar-eventify .nav-link.active::after {
+  width: 45%;
+}
+
+.navbar-eventify .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.65rem;
+}
+
+.navbar-eventify .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 138, 69, 0.35);
+}
+
+/* ==========================================================================
+   Section 2: Hero Section
+   ========================================================================== */
+.hero-section {
+  background:
+    linear-gradient(125deg, rgba(33, 29, 53, 0.94) 0%, rgba(101, 70, 215, 0.82) 55%, rgba(33, 29, 53, 0.92) 100%),
+    url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+  padding: 5.5rem 0 5rem;
+  color: #ffffff;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffd8c2;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.42rem 1rem;
+  border-radius: 50rem;
+}
+
+.hero-title {
+  font-size: clamp(2.3rem, 4.6vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.hero-stats {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-showcase-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  padding: 1rem;
+  box-shadow: 0 24px 50px rgba(15, 12, 30, 0.4);
+}
+
+.hero-showcase-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* ==========================================================================
+   Section 3: Explore Events by Category
+   ========================================================================== */
+.category-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(33, 29, 53, 0.08);
+  border-radius: 18px;
+  padding: 1.75rem;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(101, 70, 215, 0.35);
+  box-shadow: 0 18px 36px rgba(33, 29, 53, 0.09);
+}
+
+.category-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--brand-purple);
+  background: linear-gradient(135deg, rgba(101, 70, 215, 0.12), rgba(255, 138, 69, 0.16));
+  margin-bottom: 1.15rem;
+  transition: background 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.category-card:hover .category-icon {
+  background: linear-gradient(135deg, var(--brand-purple), var(--brand-orange));
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   Section 4: Upcoming Events
+   ========================================================================== */
+.event-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(33, 29, 53, 0.09);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(33, 29, 53, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(101, 70, 215, 0.3);
+  box-shadow: 0 20px 40px rgba(33, 29, 53, 0.12);
+}
+
+.event-img-wrapper {
+  position: relative;
+  height: 210px;
+  background-color: #e9e4f8;
+  overflow: hidden;
+}
+
+.event-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.event-card:hover .event-img-wrapper img {
+  transform: scale(1.06);
+}
+
+.badge-category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 50rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.event-date-box {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  min-width: 54px;
+  padding: 0.42rem 0.6rem;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #211D35, #362f58);
+  text-align: center;
+  line-height: 1.1;
+  box-shadow: 0 6px 16px rgba(33, 29, 53, 0.3);
+}
+
+.event-date-box .day {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--brand-orange);
+}
+
+.event-date-box .month {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.event-meta {
+  font-size: 0.88rem;
+  color: #5a5570;
+}
+
+.event-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+}
+
+.event-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--brand-purple);
+}
+
+/* ==========================================================================
+   Section 5: Event of the Month
+   ========================================================================== */
+.featured-card {
+  background: linear-gradient(135deg, #211D35 0%, #312956 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  color: #ffffff;
+  box-shadow: 0 24px 48px rgba(33, 29, 53, 0.18);
+}
+
+.featured-img-wrap {
+  min-height: 360px;
+  height: 100%;
+  background-color: #2b2644;
+}
+
+.featured-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-meta-box {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+}
+
+/* ==========================================================================
+   Section 6: Why Choose Eventify?
+   ========================================================================== */
+.benefit-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(33, 29, 53, 0.08);
+  border-radius: 18px;
+  padding: 1.75rem 1.4rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(101, 70, 215, 0.28);
+  box-shadow: 0 14px 30px rgba(33, 29, 53, 0.08);
+}
+
+.benefit-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--brand-purple-soft);
+  color: var(--brand-purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.1rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.benefit-card:hover .benefit-icon {
+  background-color: var(--brand-purple);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Section 7: Become an Event Organizer
+   ========================================================================== */
+.organizer-banner {
+  background:
+    linear-gradient(110deg, rgba(101, 70, 215, 0.94) 0%, rgba(33, 29, 53, 0.95) 100%),
+    url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  border-radius: 26px;
+  padding: 3.5rem 2.5rem;
+  color: #ffffff;
+  box-shadow: 0 22px 44px rgba(33, 29, 53, 0.16);
+}
+
+/* ==========================================================================
+   Section 8: Newsletter & Footer
+   ========================================================================== */
+.newsletter-box {
+  background-color: var(--brand-light);
+  border: 2px solid rgba(101, 70, 215, 0.16);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+}
+
+.newsletter-input-group .form-control {
+  border-top-left-radius: 50rem;
+  border-bottom-left-radius: 50rem;
+  border: 1.5px solid rgba(33, 29, 53, 0.15);
+  padding: 0.85rem 1.4rem;
+  font-size: 0.98rem;
+}
+
+.newsletter-input-group .form-control:focus {
+  border-color: var(--brand-purple);
+  box-shadow: 0 0 0 0.2rem rgba(101, 70, 215, 0.18);
+}
+
+.newsletter-input-group .btn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+
+.footer-eventify {
+  background-color: var(--brand-dark);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-heading {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 1.15rem;
+}
+
+.footer-links li {
+  margin-bottom: 0.55rem;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.93rem;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--brand-orange);
+  padding-left: 4px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.social-btn:hover {
+  background-color: var(--brand-orange);
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .navbar-eventify .nav-link::after {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 4.2rem 0 3.8rem;
+  }
+
+  .hero-showcase-img {
+    height: 270px;
+  }
+
+  .featured-img-wrap {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .organizer-banner {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .newsletter-box {
+    padding: 2.25rem 1.25rem;
+  }
+
+  .newsletter-input-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .newsletter-input-group .form-control,
+  .newsletter-input-group .btn {
+    width: 100%;
+    border-radius: 50rem !important;
+  }
+}
